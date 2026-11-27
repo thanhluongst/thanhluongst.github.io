@@ -1,0 +1,113 @@
+/* Mr. Lương · bộ nhận diện NTL: cam, đỏ, đen mực, giấy kem, vàng nhấn */
+:root{
+  --cam:#E65532; --do:#BE2428; --muc:#1E1B1A; --giay:#FFF8F4; --vang:#FFC94D;
+  --chu:#1E1B1A; --chu-phu:#5B504C; --vien:#EBDDD6; --the:#FFFFFF;
+  --font:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --giay:#171413; --chu:#F6EEEA; --chu-phu:#BBAFAA; --vien:#332B28; --the:#221D1B; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--giay);color:var(--chu);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.2vw,40px);font-weight:900;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--cam)}
+.eyebrow{display:inline-block;background:var(--muc);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:6px}
+section{padding-block:64px}
+:focus-visible{outline:3px solid var(--vang);outline-offset:3px;border-radius:6px}
+
+/* Thanh trên */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--giay) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--vien)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:19px}
+.top .brand img{width:38px;height:38px;border-radius:50%;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px;color:var(--chu-phu)}
+.top nav a:hover{background:var(--vien);color:var(--chu)}
+@media (max-width:640px){.top nav a.an-mobile{display:none}}
+
+/* Đầu trang */
+.hero{position:relative;overflow:hidden;background:var(--muc);color:#fff}
+.hero .soc{position:absolute;top:-20%;height:140%;transform:skewX(-27deg);background:var(--cam)}
+.hero .soc.a{right:12%;width:22%}
+.hero .soc.b{right:2%;width:6%;background:var(--do)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:24px;min-height:540px}
+.hero .txt{align-self:center;padding-block:56px}
+.hero h1{font-size:clamp(44px,7.4vw,84px);font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--vang)}
+.hero .slogan{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:14px 0 6px}
+.hero .role{color:#E9DCD6;margin:0 0 26px;max-width:34em}
+.hero .anh{align-self:end;max-height:540px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero .txt{padding-block:40px 0}
+  .hero .anh{max-height:380px;justify-self:center}
+  .hero .soc.a{right:-6%;width:40%}
+  .hero .soc.b{right:-14%;width:10%}
+}
+
+/* Nút kênh */
+.kenh{display:flex;flex-wrap:wrap;gap:12px}
+.nut{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:13px 20px;border-radius:999px;transition:transform .15s ease}
+.nut:hover{transform:translateY(-2px)}
+.nut svg{width:22px;height:22px;flex:none}
+.nut.yt{background:#fff;color:#1E1B1A}
+.nut.tt{background:#fff;color:#1E1B1A}
+.nut.fb{background:#fff;color:#1E1B1A}
+.nut.chinh{background:var(--cam);color:#fff}
+.nut.vien{background:transparent;color:var(--chu);border:2px solid var(--chu)}
+@media (prefers-reduced-motion:reduce){.nut{transition:none}.nut:hover{transform:none}}
+
+/* Quà tặng */
+.qua{background:var(--cam);color:#fff}
+.qua .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.qua h2 em{color:var(--muc)}
+.qua p{font-size:18px;max-width:36em}
+.qua .the-qua{background:#fff;color:var(--muc);border-radius:var(--r);padding:24px;box-shadow:0 18px 40px rgba(30,27,26,.25)}
+.qua .the-qua ol{margin:10px 0 18px;padding-left:22px}
+.qua .the-qua .nut{background:var(--muc);color:#fff}
+@media (max-width:760px){.qua .wrap{grid-template-columns:1fr}}
+
+/* Chuỗi nội dung */
+.luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:860px){.luoi{grid-template-columns:1fr}}
+.o{background:var(--the);border:1px solid var(--vien);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:8px}
+.o .so{font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cam)}
+.o h3{font-size:22px;font-weight:800}
+.o p{margin:0;color:var(--chu-phu)}
+.o .vd{margin-top:auto;padding-top:10px;font-size:15px;font-weight:700}
+
+/* Công cụ */
+.cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:760px){.cc{grid-template-columns:1fr}}
+.cc a.o{text-decoration:none;border-left:6px solid var(--do)}
+.cc a.o:hover{border-color:var(--cam)}
+.cc .di{font-weight:800;color:var(--do)}
+
+/* Sắp ra mắt */
+.sap{background:var(--muc);color:#fff}
+.sap .luoi .o{background:#2A2523;border-color:#3A3230}
+.sap .o p{color:#D9CCC6}
+.sap .nhan{display:inline-block;align-self:flex-start;background:var(--vang);color:var(--muc);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+
+/* Chân trang */
+footer{padding-block:40px;border-top:1px solid var(--vien);color:var(--chu-phu);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--chu)}
+footer img{width:34px;height:34px;border-radius:50%;background:#fff}
+
+/* Trang quà tặng */
+.prompt{background:var(--the);border:1px solid var(--vien);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.prompt h3{font-size:19px;font-weight:800;display:flex;gap:10px;align-items:baseline}
+.prompt h3 span{flex:none;color:#fff;background:var(--do);border-radius:8px;font-size:14px;padding:2px 9px}
+.prompt pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15.5px;background:var(--giay);border:1px dashed var(--vien);border-radius:12px;padding:14px}
+.prompt button{align-self:flex-start;font:inherit;font-weight:800;font-size:14px;border:0;border-radius:999px;padding:8px 16px;background:var(--muc);color:#fff;cursor:pointer}
+.prompt button.ok{background:var(--cam)}
+.ds-prompt{display:grid;gap:16px;margin-top:24px}
+.nhom{margin-top:44px}
+.goi-y{background:var(--the);border-left:6px solid var(--cam);border-radius:12px;padding:16px 20px;margin-top:20px}
