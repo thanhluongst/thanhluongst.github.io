@@ -95,6 +95,19 @@ section{padding-block:64px}
 .sap .o p{color:#D9CCC6}
 .sap .nhan{display:inline-block;align-self:flex-start;background:var(--vang);color:var(--muc);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
 
+/* Zalo */
+.nut.zl{background:#fff;color:#1E1B1A}
+.nut.zalo-chinh{background:#0068FF;color:#fff}
+.lienhe{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+@media (max-width:760px){.lienhe{grid-template-columns:1fr}}
+.so-zalo{font-size:22px;font-weight:800;margin:6px 0 0}
+.so-zalo a{color:#0068FF;text-decoration:none}
+.the-qr{margin:0;background:var(--the);border:1px solid var(--vien);border-radius:var(--r);padding:18px;text-align:center;justify-self:center}
+.the-qr img{width:240px;height:240px;margin:0 auto;image-rendering:pixelated}
+.the-qr figcaption{margin-top:8px;font-size:14px;font-weight:700;color:var(--chu-phu);max-width:240px}
+.zalo-noi{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#0068FF;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,104,255,.4)}
+.zalo-noi svg{width:40px;height:40px}
+
 /* Chân trang */
 footer{padding-block:40px;border-top:1px solid var(--vien);color:var(--chu-phu);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
